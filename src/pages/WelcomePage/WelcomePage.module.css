@@ -1,0 +1,200 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  position: relative;
+  background-color: #121212;
+  color: #f5f5f7;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica,
+    Arial, sans-serif;
+  overflow: hidden;
+}
+
+.header {
+  display: flex;
+  justify-content: flex-end;
+  padding: 16px;
+  gap: 16px;
+}
+
+.authButton {
+  background: none;
+  border: 1px solid #f5f5f7;
+  color: #f5f5f7;
+  padding: 8px 16px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+  transition: all 0.2s ease-in-out;
+}
+.buttonContainer {
+  margin-top: 48px;
+  display: flex;
+  gap: 16px;
+}
+.authButton:hover {
+  background-color: #f5f5f7;
+  color: #121212;
+}
+
+.mainContent {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+.title {
+  font-size: 48px;
+  font-weight: 800;
+  margin: 0;
+}
+
+.subtitle {
+  font-size: 18px;
+  margin-top: 8px;
+  color: #a0a0a0;
+}
+
+/* --- HEADER --- */
+.header {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px;
+  box-sizing: border-box;
+  transform: translateY(-100%); /* Ховаємо хедер за замовчуванням */
+  transition: transform 0.5s ease-in-out;
+  z-index: 2;
+}
+
+.header.active {
+  transform: translateY(0); /* Показуємо хедер */
+}
+
+.logo {
+  font-size: 24px;
+  font-weight: 800;
+  color: #ffffff;
+}
+
+.navButton {
+  background: none;
+  border: 1px solid #ffffff;
+  color: #ffffff;
+  padding: 8px 16px;
+  border-radius: 20px;
+  cursor: pointer;
+}
+
+/* --- WELCOME VIEW --- */
+.welcomeView {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  transition: opacity 0.5s ease-in-out, transform 0.5s ease-in-out;
+  opacity: 1;
+  transform: scale(1);
+}
+
+.welcomeView.hidden {
+  opacity: 0;
+  transform: scale(0.9);
+  pointer-events: none; /* Робимо невидимі елементи неклікабельними */
+  position: absolute;
+}
+
+.title {
+  font-size: 48px;
+  font-weight: 800;
+  color: #ffffff;
+  margin: 0;
+}
+
+.subtitle {
+  font-size: 18px;
+  margin-top: 8px;
+  color: #a0a0a0;
+}
+
+.buttonContainer {
+  margin-top: 48px;
+  display: flex;
+  gap: 16px;
+}
+
+.authButton {
+  background: none;
+  border: 1px solid #ffffff;
+  color: #ffffff;
+  padding: 12px 24px;
+  border-radius: 30px;
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+/* --- AUTH FORMS --- */
+.authForm {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  width: 100%;
+  max-width: 320px;
+  position: absolute;
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.5s ease-in-out, transform 0.5s ease-in-out;
+  pointer-events: none;
+}
+
+.authForm.visible {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: all;
+}
+
+.authForm h2 {
+  color: #ffffff;
+  text-align: center;
+}
+
+.authForm input {
+  background-color: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  padding: 15px;
+  border-radius: 10px;
+  color: #ffffff;
+  font-size: 16px;
+}
+
+.authForm input::placeholder {
+  color: #a0a0a0;
+}
+
+.authForm button {
+  background-color: #0047ff;
+  color: #ffffff;
+  border: none;
+  padding: 15px;
+  border-radius: 10px;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.error {
+  color: #ff4d4d;
+  text-align: center;
+  margin-top: 10px;
+}
