@@ -1,0 +1,35 @@
+/* src/components/Loader/Loader.module.css */
+.loaderContainer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  /* Робимо його на весь екран */
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: #121212; /* Фон, як у всього додатку */
+  z-index: 999; /* Щоб він був поверх усього */
+}
+
+.spinner {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+
+  /* Створюємо градієнтну рамку */
+  border: 5px solid rgba(255, 255, 255, 0.2); /* Світло-сіра основа */
+  border-top-color: #0047ff; /* Акцентний синій колір для верхньої частини */
+
+  /* Додаємо анімацію */
+  animation: spin 1s linear infinite;
+}
+
+/* Опис анімації */
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
