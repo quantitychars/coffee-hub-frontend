@@ -1,5 +1,5 @@
 // src/components/UI/LikeButton.tsx
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import styled, { keyframes, css } from "styled-components";
 import { FaHeart } from "react-icons/fa";
 
@@ -59,11 +59,11 @@ export const LikeButton = ({
   };
 
   // Синхронізуємо локальний стан, якщо пропси змінилися ззовні
-  useState(() => {
+  useEffect(() => {
+    // <-- Заміни useState на useEffect
     setLocalIsLiked(isLiked);
     setLocalLikeCount(likeCount);
   }, [isLiked, likeCount]);
-
   return (
     <Button onClick={handleClick} $isLiked={localIsLiked}>
       <FaHeart className="icon" />
